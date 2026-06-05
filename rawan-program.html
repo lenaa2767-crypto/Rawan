@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>روان 🌿 برنامجي الأسبوعي</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#14b8a6;--teal2:#0d9488;--teal3:#5eead4;
+  --purple:#8b5cf6;--purple2:#a78bfa;
+  --amber:#f59e0b;--amber2:#fde68a;
+  --green:#22c55e;--green2:#86efac;
+  --ink:#060f0e;--ink2:#0c1f1c;--ink3:#122420;
+  --text:#f0fdf9;--sub:#99f6e4;--muted:#5c8a7e;
+  --glass:rgba(20,184,166,0.07);--border:rgba(20,184,166,0.2);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--ink);background-image:radial-gradient(ellipse at 15% 10%,#0d948820 0%,transparent 55%),radial-gradient(ellipse at 85% 85%,#8b5cf615 0%,transparent 55%);color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif;min-height:100vh;direction:rtl;}
+#app{max-width:480px;margin:0 auto;min-height:100vh;}
+#content{padding:14px 13px 90px;}
+#bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(6,15,14,0.97);backdrop-filter:blur(16px);border-top:1px solid rgba(20,184,166,0.2);display:flex;z-index:50;}
+.nav-btn{flex:1;padding:10px 4px 8px;background:none;border:none;cursor:pointer;color:var(--muted);font-size:10px;font-weight:600;font-family:'IBM Plex Sans Arabic',sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;transition:all 0.2s;border-top:2px solid transparent;}
+.nav-btn.active{color:var(--teal);border-top-color:var(--teal);}
+.nav-btn .ni{font-size:19px;}
+.card{background:var(--glass);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:18px;padding:15px;margin-bottom:11px;}
+.card-teal{border-color:rgba(20,184,166,0.4);background:rgba(20,184,166,0.08);}
+.card-purple{border-color:rgba(139,92,246,0.35);background:rgba(139,92,246,0.07);}
+.card-amber{border-color:rgba(245,158,11,0.35);background:rgba(245,158,11,0.07);}
+.card-green{border-color:rgba(34,197,94,0.3);background:rgba(34,197,94,0.06);}
+.card-done{border-color:rgba(34,197,94,0.4);background:rgba(34,197,94,0.06);}
+.hero{background:linear-gradient(135deg,#0d948830,#8b5cf620,#14b8a615);border:1px solid rgba(20,184,166,0.3);border-radius:22px;padding:18px 16px;margin-bottom:13px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-25px;right:-25px;width:100px;height:100px;background:radial-gradient(circle,#14b8a625,transparent);border-radius:50%;}
+.hero-name{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:#fff;}
+.stat-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:30px;padding:3px 10px;font-size:11px;font-weight:600;color:var(--sub);margin:2px 2px 0 0;}
+.section-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--text);margin-bottom:11px;display:flex;align-items:center;gap:7px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700;}
+.btn-teal{width:100%;padding:13px;border-radius:13px;border:none;background:linear-gradient(135deg,#0d9488,#14b8a6);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:'IBM Plex Sans Arabic',sans-serif;box-shadow:0 5px 18px rgba(20,184,166,0.3);margin-bottom:9px;transition:transform 0.15s;}
+.btn-teal:active{transform:scale(0.98);}
+.btn-ghost{width:100%;padding:11px;border-radius:13px;border:1.5px solid rgba(20,184,166,0.3);background:transparent;color:var(--teal3);font-size:13px;font-weight:600;cursor:pointer;font-family:'IBM Plex Sans Arabic',sans-serif;margin-bottom:9px;}
+.day-tabs{display:flex;gap:5px;overflow-x:auto;padding-bottom:4px;margin-bottom:13px;scrollbar-width:none;}
+.day-tabs::-webkit-scrollbar{display:none;}
+.day-tab{flex:0 0 auto;padding:7px 13px;border-radius:18px;border:1.5px solid rgba(255,255,255,0.09);background:transparent;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;font-family:'IBM Plex Sans Arabic',sans-serif;transition:all 0.2s;white-space:nowrap;}
+.day-tab.active{background:var(--teal2);border-color:var(--teal2);color:#fff;box-shadow:0 3px 12px rgba(13,148,136,0.35);}
+.meal-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:18px;margin-bottom:6px;}
+.meal-tag.breakfast{background:rgba(245,158,11,0.15);color:var(--amber);border:1px solid rgba(245,158,11,0.28);}
+.meal-tag.snack{background:rgba(139,92,246,0.12);color:var(--purple2);border:1px solid rgba(139,92,246,0.22);}
+.meal-tag.lunch{background:rgba(20,184,166,0.15);color:var(--teal3);border:1px solid rgba(20,184,166,0.28);}
+.meal-tag.dinner{background:rgba(34,197,94,0.12);color:var(--green2);border:1px solid rgba(34,197,94,0.22);}
+.meal-item{display:flex;align-items:flex-start;gap:7px;font-size:13px;color:var(--sub);line-height:1.5;padding:3px 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.meal-dot{width:5px;height:5px;background:var(--teal);border-radius:50%;flex-shrink:0;margin-top:7px;}
+.done-meal-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:8px;border-radius:11px;border:1.5px solid;font-size:12px;font-weight:700;cursor:pointer;font-family:'IBM Plex Sans Arabic',sans-serif;margin-top:7px;transition:all 0.2s;}
+.done-meal-btn.off{border-color:rgba(255,255,255,0.09);background:transparent;color:var(--muted);}
+.done-meal-btn.on{border-color:#22c55e;background:rgba(34,197,94,0.1);color:#86efac;}
+.ch-item{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:13px;margin-bottom:7px;border:1px solid rgba(255,255,255,0.07);background:var(--glass);cursor:pointer;transition:all 0.2s;}
+.ch-item.done-ch{background:rgba(34,197,94,0.06);border-color:rgba(34,197,94,0.22);}
+.ch-circle{width:25px;height:25px;border-radius:50%;flex-shrink:0;border:2px solid rgba(255,255,255,0.13);display:flex;align-items:center;justify-content:center;font-size:12px;transition:all 0.2s;}
+.ch-circle.done{background:var(--green);border-color:var(--green);}
+.ex-card{background:var(--glass);border:1px solid rgba(139,92,246,0.22);border-radius:15px;padding:13px;margin-bottom:9px;display:flex;align-items:center;gap:11px;cursor:pointer;transition:all 0.2s;}
+.ex-card.done-ex{background:rgba(34,197,94,0.07);border-color:rgba(34,197,94,0.28);}
+.ex-icon-box{width:42px;height:42px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.mot-card{background:linear-gradient(135deg,rgba(20,184,166,0.14),rgba(139,92,246,0.14));border:1px solid rgba(20,184,166,0.22);border-radius:18px;padding:18px;text-align:center;margin-bottom:11px;}
+.macro-bar-wrap{width:100%;height:7px;background:rgba(255,255,255,0.07);border-radius:10px;overflow:hidden;margin-bottom:2px;}
+.macro-bar{height:100%;border-radius:10px;transition:width 0.8s;}
+.water-cup{width:35px;height:46px;border-radius:6px;border:none;cursor:pointer;font-size:17px;transition:all 0.2s;background:rgba(20,184,166,0.1);border:1px solid rgba(20,184,166,0.15);}
+.water-cup.filled{background:linear-gradient(180deg,#67e8f9,#0891b2);transform:scale(1.06);box-shadow:0 0 9px rgba(8,145,178,0.4);}
+.steps-ring{position:relative;display:flex;align-items:center;justify-content:center;}
+.steps-ring svg{transform:rotate(-90deg);}
+.steps-center{position:absolute;text-align:center;}
+.steps-num{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--teal);line-height:1;}
+.tip-card{background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.22);border-radius:13px;padding:11px 13px;font-size:12px;color:var(--sub);line-height:1.65;margin-bottom:8px;}
+.prog-row{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+.prog-label{font-size:12px;color:var(--sub);width:88px;flex-shrink:0;text-align:right;}
+.prog-track{flex:1;height:7px;background:rgba(255,255,255,0.06);border-radius:10px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:10px;transition:width 0.8s;}
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,0.82);backdrop-filter:blur(6px);z-index:100;display:flex;align-items:flex-end;justify-content:center;}
+.modal-box{background:#060f0e;border:1px solid rgba(20,184,166,0.28);border-radius:22px 22px 0 0;padding:22px;width:100%;max-width:480px;max-height:85vh;overflow-y:auto;}
+.hidden{display:none!important;}
+.fade-in{animation:fi 0.28s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.num-input{width:100%;background:rgba(255,255,255,0.05);border:1.5px solid rgba(20,184,166,0.28);border-radius:11px;padding:11px 13px;color:var(--text);font-size:19px;font-family:'IBM Plex Sans Arabic',sans-serif;text-align:center;outline:none;}
+.num-input:focus{border-color:var(--teal);}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#0d9488,#14b8a6);color:#fff;padding:9px 20px;border-radius:50px;font-weight:700;font-size:12px;z-index:300;box-shadow:0 5px 18px rgba(20,184,166,0.35);opacity:0;transition:opacity 0.28s;pointer-events:none;font-family:'IBM Plex Sans Arabic',sans-serif;white-space:nowrap;}
+.toast.show{opacity:1;}
+.streak-n{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;}
+.walk-btn{padding:7px 0;border-radius:8px;border:1px solid;font-size:11px;font-weight:700;cursor:pointer;font-family:'IBM Plex Sans Arabic',sans-serif;transition:all 0.2s;}
+.fasting-bar{height:12px;border-radius:10px;background:rgba(255,255,255,0.06);overflow:hidden;margin:7px 0;}
+.fasting-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#8b5cf6,#14b8a6);transition:width 0.9s;}
+.snack-tag{display:inline-block;background:rgba(20,184,166,0.09);border:1px solid rgba(20,184,166,0.18);border-radius:18px;padding:3px 9px;font-size:11px;color:var(--sub);margin:2px;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="content"></div>
+  <nav id="bottom-nav">
+    <button class="nav-btn active" data-tab="home" onclick="go('home')"><span class="ni">✨</span>اليوم</button>
+    <button class="nav-btn" data-tab="plan" onclick="go('plan')"><span class="ni">🍽</span>خطتي</button>
+    <button class="nav-btn" data-tab="exercise" onclick="go('exercise')"><span class="ni">💪</span>رياضة</button>
+    <button class="nav-btn" data-tab="macros" onclick="go('macros')"><span class="ni">📊</span>ماكروز</button>
+    <button class="nav-btn" data-tab="motiv" onclick="go('motiv')"><span class="ni">🌟</span>تحفيز</button>
+  </nav>
+</div>
+
+<div id="stepsModal" class="modal-ov hidden">
+  <div class="modal-box">
+    <div style="font-size:17px;font-weight:800;text-align:center;margin-bottom:14px;">👟 كم خطوة مشيتِ؟</div>
+    <input type="number" id="stepsInput" class="num-input" placeholder="مثال: 7500">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px;">
+      <button onclick="closeSteps()" style="padding:11px;border-radius:11px;border:1px solid rgba(255,255,255,0.09);background:none;color:var(--muted);cursor:pointer;font-family:'IBM Plex Sans Arabic',sans-serif;">إلغاء</button>
+      <button onclick="saveSteps()" style="padding:11px;border-radius:11px;border:none;background:var(--teal2);color:#fff;font-weight:700;cursor:pointer;font-family:'IBM Plex Sans Arabic',sans-serif;">حفظ 🌿</button>
+    </div>
+  </div>
+</div>
+
+<div id="weightModal" class="modal-ov hidden">
+  <div class="modal-box">
+    <div style="font-size:17px;font-weight:800;text-align:center;margin-bottom:14px;">⚖️ سجّلي وزنك</div>
+    <input type="number" id="weightInput" class="num-input" placeholder="مثال: 93.5" step="0.1">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px;">
+      <button onclick="closeWeight()" style="padding:11px;border-radius:11px;border:1px solid rgba(255,255,255,0.09);background:none;color:var(--muted);cursor:pointer;font-family:'IBM Plex Sans Arabic',sans-serif;">إلغاء</button>
+      <button onclick="saveWeight()" style="padding:11px;border-radius:11px;border:none;background:var(--teal2);color:#fff;font-weight:700;cursor:pointer;font-family:'IBM Plex Sans Arabic',sans-serif;">حفظ ✓</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+var NAME='روان', FULL_NAME='روان برغلة', AGE=27, HEIGHT=156, START_W=94, GOAL_W=70;
+var GOAL_CALS=1700, STEPS_GOAL=8000, WATER_GOAL=8;
+var DR_PHONE='963991863344';
+var TOTAL_LOSE=START_W-GOAL_W; // 24
+
+var PLAN=[
+  {day:1,label:'اليوم 1',
+   breakfast:['2 بيض مسلوق','60غ خبز أسمر أو شوفان','خيار وبندورة'],
+   snack1:['تفاحة','10 حبات لوز'],
+   lunch:['ملوخية مع صدر دجاج كامل','نصف كوب رز','سلطة'],
+   snack2:['2 مربع شوكولا داكنة'],
+   dinner:['لبنة خفيفة 2 معلقة كبار','خضار متنوعة','رغيف صغير أسمر']},
+  {day:2,label:'اليوم 2',
+   breakfast:['فول مدمس بالليمون','رغيف أسمر صغير','خضار'],
+   snack1:['خيار وجزر'],
+   lunch:['كوسا محشي 4 حبات','سلطة'],
+   snack2:['كوب حليب خالي الدسم مع ملعقة كاكاو خام'],
+   dinner:['علبة تونة مصفاة','سلطة']},
+  {day:3,label:'اليوم 3',
+   breakfast:['معلقة كبيرة لبنة','زعتر وزيت','خبز أسمر','خضار'],
+   snack1:['5 حبات فريز أو برتقالة'],
+   lunch:['شيش طاووق سيخين','بطاطا مسلوقة','سلطة'],
+   snack2:['تمرتين مع لوزة'],
+   dinner:['شوربة عدس']},
+  {day:4,label:'اليوم 4',
+   breakfast:['2 بيضة + جبنة قريش','خضار','خبز أسمر'],
+   snack1:['بوشار بزيت خفيف'],
+   lunch:['يبرق 10-12 قطعة','سلطة فتوش'],
+   snack2:['مهلبية خفيفة بالحليب'],
+   dinner:['لبن يوناني منكّه']},
+  {day:5,label:'اليوم 5',
+   breakfast:['حمص حب أو مسبحة معلقة كبيرة','خضار','خبز أسمر'],
+   snack1:['تفاحة مرشوش عليها قرفة'],
+   lunch:['فاصولياء خضراء باللحمة — زبدية وسط','نص كوب رز (150غ تقريباً)'],
+   snack2:['3 قطع بسكويت شوفان'],
+   dinner:['توست أسمر مع جبنة قريش أو لبنة']},
+  {day:6,label:'اليوم 6',
+   breakfast:['2 بيض قلي أو سلق','خضار','خبز أسمر'],
+   snack1:['جزر وخيار مع لبن وملح'],
+   lunch:['محشي كوسا وبيتنجان 4-5 حبات','سلطة'],
+   snack2:['موزة صغيرة مع قرفة'],
+   dinner:['شوربة خضار']},
+  {day:7,label:'اليوم 7',
+   breakfast:['معلقة كبيرة لبنة ورغيف خبز شوفان','زيت زيتون ملعقة صغيرة','خضار'],
+   snack1:['2 خوخة'],
+   lunch:['لحمة بالصينية مع بطاطا','سلطة'],
+   snack2:['2 مربع شوكولا داكنة'],
+   dinner:['سلطة تونة مع بندورة']}
+];
+
+var EXERCISES={
+  legs:[
+    {id:'squat',name:'Squat على كرسي',dur:'3 × 15',emoji:'🪑',desc:'ضهرك مستقيم، انزلي ببطء'},
+    {id:'glute',name:'Glute Bridge',dur:'3 × 15',emoji:'🌉',desc:'استلقي وارفعي الورك مع شد عضلات المؤخرة'}
+  ],
+  upper:[
+    {id:'pushup',name:'Push-up على الحائط',dur:'3 × 15',emoji:'🤲',desc:'مثالي للبداية — ارفعي صعوبة تدريجياً'},
+    {id:'lift',name:'رفع عبوات ماء باليد',dur:'3 × 15',emoji:'💪',desc:'استعملي عبوتين 1.5 لتر لكل يد'}
+  ],
+  core:[
+    {id:'birddog',name:'Bird Dog',dur:'3 × 15',emoji:'🐦',desc:'على أربعة، مدّي يد ورجل معاكسة مع ثبات البطن'},
+    {id:'deadbug',name:'Dead Bug',dur:'3 × 15',emoji:'🐛',desc:'استلقي، مدّي الأطراف بالتناوب مع الزفير'}
+  ]
+};
+
+var CHALLENGES=[
+  {id:'water',label:'💧 شربتِ 8 أكواب ماء'},
+  {id:'protein',label:'🥩 بروتين في كل وجبة'},
+  {id:'walk_after',label:'🚶 مشيتِ 10-15 دق بعد الغداء أو العشاء'},
+  {id:'steps',label:'👟 وصلتِ 8,000 خطوة'},
+  {id:'sleep',label:'🌙 نمتِ 7-8 ساعات'},
+  {id:'nocut_carb',label:'🍞 ما حذفتِ الخبز أو الرز كاملاً'},
+  {id:'sweet',label:'🍫 حلو يومي باعتدال ✅'}
+];
+
+var MOTIVATIONS=[
+  {emoji:'🌿',text:'روان، 24 كيلو تبدو كتيرة بس هي 3 كيلو كل شهر — 8 أشهر بس! أنتِ تقدري!'},
+  {emoji:'💚',text:'كل خطوة من الـ8000 هي استثمار بصحتك. الجسم بيشكرك كل ليلة!'},
+  {emoji:'🔥',text:'1700 سعرة مش حمية — هو أكل حقيقي ومشبع. استمتعي بكل لقمة!'},
+  {emoji:'✨',text:'المشي بعد الغداء 10 دقائق = يخفض السكر في الدم + يحسن الهضم + يحرق سعرات. ثلاث فوائد بعشر دقائق!'},
+  {emoji:'💪',text:'تمارين المقاومة 3 أيام بالأسبوع = عضلات أقوى + حرق أعلى حتى وأنتِ نايمة!'},
+  {emoji:'🌟',text:'الشوكولا الداكنة والحلو المسموح ليس ضعفاً — هو استدامة! من تحرم نفسها تنهار، من تعتدل تنجح.'},
+  {emoji:'🥗',text:'السلطة مع كل غداء مش زيادة — هي الفرق بين الجوع بعد ساعة والشبع لـ4 ساعات!'},
+  {emoji:'⚡',text:'27 سنة، الأيض ممتاز. الآن هو أفضل وقت تبدئي فيه — جسمك سيستجيب بسرعة!'},
+  {emoji:'🌙',text:'7-8 ساعات نوم = هرمون الجوع أقل + طاقة أكثر + نتائج أسرع. النوم رياضة!'},
+  {emoji:'🎯',text:'ما عليكِ أن تكوني مثالية كل يوم — فقط استمري أكثر مما تتوقفين!'}
+];
+
+var SNACKS_FREE=[
+  'خيارة مع لبنة 🥒','جزر مع حمص 🥕','سلطة ملفوف 🥬',
+  'فطر مشوي 🍄','ذرة مسلوقة صغيرة مع اضافات 🌽','مخلل خيار مع جبنة قليلة الدسم 🧀'
+];
+var SWEETS_LOW=[
+  'جيلي خالي السكر 🟢','مهلبية دايت 🥛','شوكولا داكنة 85% 🍫',
+  'تفاح بالقرفة 🍎','موزة صغيرة مع كاكاو 🍌','تمرتين مع قهوة ☕'
+];
+
+var tab='home', selDay=0, motIdx=0;
+function todayKey(){return new Date().toISOString().slice(0,10);}
+function loadD(){try{return JSON.parse(localStorage.getItem('rawan_v1')||'{}');}catch(e){return{};}}
+function saveD(){try{localStorage.setItem('rawan_v1',JSON.stringify(D));}catch(e){}}
+var D=loadD();
+function td(){if(!D[todayKey()])D[todayKey()]={};return D[todayKey()];}
+function upd(k,v){var t=td();t[k]=v;saveD();render();}
+function updM(obj){var t=td();for(var k in obj)t[k]=obj[k];saveD();render();}
+
+function go(t){
+  tab=t;
+  document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.toggle('active',b.dataset.tab===t);});
+  var c=document.getElementById('content');c.style.opacity='0';
+  setTimeout(function(){render();c.style.opacity='1';},120);
+}
+function render(){
+  var c=document.getElementById('content');
+  if(tab==='home')c.innerHTML=renderHome();
+  else if(tab==='plan')c.innerHTML=renderPlan();
+  else if(tab==='exercise')c.innerHTML=renderExercise();
+  else if(tab==='macros')c.innerHTML=renderMacros();
+  else c.innerHTML=renderMotiv();
+}
+
+function getStreak(){
+  var s=0,d=new Date();
+  for(var i=0;i<30;i++){
+    var k=d.toISOString().slice(0,10);
+    if(D[k]&&(D[k].steps>=STEPS_GOAL||D[k]['meal_lunch'])){s++;d.setDate(d.getDate()-1);}else break;
+  }return s;
+}
+function getCurWeight(){
+  var ws=D._weights||[];
+  return ws.length?ws[ws.length-1].weight:START_W;
+}
+
+function renderHome(){
+  var t=td();
+  var steps=t.steps||0;
+  var water=t.water||0;
+  var stepsPct=Math.min(100,Math.round(steps/STEPS_GOAL*100));
+  var r=48,circ=2*Math.PI*r,off=circ-(stepsPct/100)*circ;
+  var streak=getStreak();
+  var doneCh=CHALLENGES.filter(function(c){return t[c.id];}).length;
+  var mot=MOTIVATIONS[motIdx%MOTIVATIONS.length];
+  var cw=getCurWeight();
+  var lost=Math.max(0,+(START_W-cw).toFixed(1));
+  var toGo=Math.max(0,+(cw-GOAL_W).toFixed(1));
+  var pct=Math.min(100,Math.round(lost/TOTAL_LOSE*100));
+  var fastH=t.fastingH||0;
+
+  var glasses='';
+  for(var i=0;i<WATER_GOAL;i++){
+    glasses+='<button class="water-cup '+(i<water?'filled':'')+'" onclick="setWater('+(i<water?i:i+1)+')">💧</button>';
+  }
+
+  var chHtml='';
+  for(var ci=0;ci<CHALLENGES.length;ci++){
+    var ch=CHALLENGES[ci];var cd=!!t[ch.id];
+    chHtml+='<div class="ch-item '+(cd?'done-ch':'')+'" onclick="toggleCh(\''+ch.id+'\')"><div class="ch-circle '+(cd?'done':'')+'">'+(cd?'✓':'')+' </div><span style="font-size:13px;color:'+(cd?'#dcfce7':'var(--sub)')+';">'+ch.label+'</span>'+(cd?'<span style="margin-right:auto;font-size:11px;color:var(--green2);">تم ✓</span>':'')+' </div>';
+  }
+
+  var fastBtns=[8,10,12,14,16,18].map(function(h){
+    var a=fastH>=h;
+    return '<button onclick="setFast('+h+')" style="flex:1;padding:6px 0;border-radius:7px;border:1px solid '+(a?'var(--teal2)':'rgba(255,255,255,0.07)')+';background:'+(a?'rgba(13,148,136,0.22)':'transparent')+';color:'+(a?'var(--teal3)':'var(--muted)')+';font-size:11px;font-weight:700;cursor:pointer;font-family:\'IBM Plex Sans Arabic\',sans-serif;">'+h+'س</button>';
+  }).join('');
+
+  return '<div class="fade-in">'
+    +'<div class="hero">'
+      +'<div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1;">'
+        +'<div>'
+          +'<div style="font-size:10px;color:var(--teal3);font-weight:600;margin-bottom:2px;">أسبوعك الأول 🌿</div>'
+          +'<div class="hero-name">'+NAME+'</div>'
+          +'<div style="font-size:11px;color:var(--sub);margin-top:2px;">روان برغلة | هدف: 70 كغ 💚</div>'
+          +'<div style="margin-top:8px;">'
+            +'<span class="stat-pill">⚖ '+cw+' كغ</span>'
+            +'<span class="stat-pill">📏 156 سم</span>'
+            +'<span class="stat-pill">🎂 27 سنة</span>'
+          +'</div>'
+        +'</div>'
+        +'<div class="steps-ring" style="cursor:pointer;" onclick="openSteps()">'
+          +'<svg width="110" height="110"><circle cx="55" cy="55" r="'+r+'" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="8"/><circle cx="55" cy="55" r="'+r+'" fill="none" stroke="url(#tg)" stroke-width="8" stroke-dasharray="'+circ+'" stroke-dashoffset="'+off+'" stroke-linecap="round" style="transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset 1s;"/><defs><linearGradient id="tg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0d9488"/><stop offset="100%" stop-color="#5eead4"/></linearGradient></defs></svg>'
+          +'<div class="steps-center"><div class="steps-num">'+(steps>=1000?(steps/1000).toFixed(1)+'k':steps)+'</div><div style="font-size:9px;color:var(--muted);">خطوة 👟</div><div style="font-size:8px;color:var(--muted);">اضغطي</div></div>'
+        +'</div>'
+      +'</div>'
+      +'<div style="margin-top:12px;position:relative;z-index:1;">'
+        +'<div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:5px;"><span>'+START_W+' كغ</span><span style="color:var(--teal3);font-weight:700;">'+pct+'% من الهدف 🎯</span><span>'+GOAL_W+' كغ</span></div>'
+        +'<div style="height:8px;background:rgba(255,255,255,0.06);border-radius:10px;overflow:hidden;"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#0d9488,#5eead4);border-radius:10px;transition:width 0.8s;"></div></div>'
+        +'<div style="display:flex;gap:7px;margin-top:8px;">'
+          +'<div style="flex:1;background:rgba(255,255,255,0.04);border-radius:9px;padding:7px;text-align:center;"><div style="font-size:14px;font-weight:800;color:#fbbf24;">'+lost+'</div><div style="font-size:9px;color:var(--muted);">خسرتِ كغ</div></div>'
+          +'<div style="flex:1;background:rgba(255,255,255,0.04);border-radius:9px;padding:7px;text-align:center;"><div style="font-size:14px;font-weight:800;color:var(--teal3);">'+toGo+'</div><div style="font-size:9px;color:var(--muted);">الهدف الباقي</div></div>'
+          +'<div style="flex:1;background:rgba(255,255,255,0.04);border-radius:9px;padding:7px;text-align:center;"><div style="font-size:14px;font-weight:800;color:var(--green2);">'+streak+'</div><div style="font-size:9px;color:var(--muted);">يوم متتالي</div></div>'
+        +'</div>'
+      +'</div>'
+    +'</div>'
+
+    +'<div class="mot-card">'
+      +'<div style="font-size:32px;margin-bottom:7px;">'+mot.emoji+'</div>'
+      +'<div style="font-size:14px;font-weight:600;color:var(--text);line-height:1.6;">'+mot.text+'</div>'
+      +'<button onclick="nextMot()" style="margin-top:9px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);color:var(--sub);border-radius:20px;padding:5px 14px;font-size:11px;cursor:pointer;font-family:\'IBM Plex Sans Arabic\',sans-serif;">تشجيعة جديدة ✨</button>'
+    +'</div>'
+
+    +'<div class="grid3" style="margin-bottom:11px;">'
+      +'<div class="card" style="padding:11px;margin-bottom:0;text-align:center;"><div style="font-size:20px;">✅</div><div class="streak-n" style="color:var(--teal);">'+doneCh+'/7</div><div style="font-size:9px;color:var(--muted);">تحديات</div></div>'
+      +'<div class="card" style="padding:11px;margin-bottom:0;text-align:center;"><div style="font-size:20px;">👟</div><div class="streak-n" style="color:var(--amber);">'+stepsPct+'%</div><div style="font-size:9px;color:var(--muted);">الخطوات</div></div>'
+      +'<div class="card" style="padding:11px;margin-bottom:0;text-align:center;"><div style="font-size:20px;">💧</div><div class="streak-n" style="color:#67e8f9;">'+water+'/8</div><div style="font-size:9px;color:var(--muted);">ماء</div></div>'
+    +'</div>'
+
+    +'<div class="card" style="border-color:rgba(8,145,178,0.3);background:rgba(8,145,178,0.06);margin-bottom:11px;">'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;"><div style="font-size:13px;font-weight:700;color:#67e8f9;">💧 الماء اليومي</div><span style="font-size:11px;font-weight:700;color:#67e8f9;">'+water+'/8 أكواب</span></div>'
+      +'<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;">'+glasses+'</div>'
+      +'<div style="text-align:center;margin-top:7px;font-size:10px;color:var(--muted);">كل كوب = 250مل — الهدف 2 لتر 💙</div>'
+    +'</div>'
+
+    +'<div class="card card-purple" style="margin-bottom:11px;">'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;"><div style="font-size:13px;font-weight:700;color:var(--purple2);">⏰ الصيام المتقطع</div><span style="font-size:10px;color:var(--muted);">اختياري</span></div>'
+      +'<div class="fasting-bar"><div class="fasting-fill" style="width:'+Math.min(100,Math.round(fastH/16*100))+'%;"></div></div>'
+      +'<div style="display:flex;gap:5px;">'+fastBtns+'</div>'
+    +'</div>'
+
+    +'<div class="section-title">🎯 تحديات اليوم</div>'
+    +'<div style="margin-bottom:13px;">'+chHtml+'</div>'
+
+    +'<button class="btn-teal" onclick="openSteps()">👟 سجّلي خطواتك اليوم</button>'
+    +'<button class="btn-teal" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);" onclick="openWeight()">⚖️ سجّلي وزنك</button>'
+    +'<button class="btn-ghost" onclick="shareReport()">📤 شاركي تقريرك مع الدكتورة</button>'
+  +'</div>';
+}
+
+function renderMealBlock(label,key,items,type){
+  var t=td();var done=!!t['meal_'+key];
+  var extras=done?'border-color:rgba(34,197,94,0.3);background:rgba(34,197,94,0.05);':'';
+  var cls=type==='lunch'?'card-teal':type==='dinner'?'card-green':'';
+  var items_html=items.map(function(i){return '<div class="meal-item"><div class="meal-dot"></div><span>'+i+'</span></div>';}).join('');
+  return '<div class="card '+cls+'" style="margin-bottom:9px;'+extras+'">'
+    +'<span class="meal-tag '+type+'">'+label+'</span>'
+    +items_html
+    +'<button class="done-meal-btn '+(done?'on':'off')+'" onclick="toggleMeal(\''+key+'\')">'
+      +(done?'✅ تم — أحسنتِ! 🌿':'⭕ سجّلي هالوجبة')
+    +'</button></div>';
+}
+
+function renderPlan(){
+  var dp=PLAN[selDay]||PLAN[0];
+  var tabs=PLAN.map(function(p,i){return '<button class="day-tab '+(i===selDay?'active':'')+'" onclick="selectDay('+i+')">'+p.label+'</button>';}).join('');
+  var freeHtml=SNACKS_FREE.map(function(s){return '<span class="snack-tag">'+s+'</span>';}).join('');
+  var sweetHtml=SWEETS_LOW.map(function(s){return '<span class="snack-tag">'+s+'</span>';}).join('');
+
+  return '<div class="fade-in">'
+    +'<div class="section-title">🍽 خطتك الغذائية</div>'
+    +'<div class="day-tabs">'+tabs+'</div>'
+    +'<div style="background:rgba(20,184,166,0.08);border:1px solid rgba(20,184,166,0.18);border-radius:13px;padding:9px 13px;margin-bottom:13px;display:flex;align-items:center;gap:9px;">'
+      +'<div style="font-size:22px;">📅</div>'
+      +'<div><div style="font-size:14px;font-weight:700;">'+dp.label+'</div><div style="font-size:10px;color:var(--muted);">اضغطي على أي وجبة لتسجيل إنجازها</div></div>'
+    +'</div>'
+    +renderMealBlock('الفطور 🌅','breakfast',dp.breakfast,'breakfast')
+    +renderMealBlock('سناك 1 🍬','snack1',dp.snack1,'snack')
+    +renderMealBlock('الغداء ☀','lunch',dp.lunch,'lunch')
+    +renderMealBlock('سناك 2 🍬','snack2',dp.snack2,'snack')
+    +renderMealBlock('العشاء 🌙','dinner',dp.dinner,'dinner')
+    +'<div class="card card-teal" style="margin-top:4px;">'
+      +'<div style="font-size:12px;font-weight:700;color:var(--teal3);margin-bottom:8px;">🥗 سناكات مشبعة — اختياري يومياً</div>'
+      +'<div>'+freeHtml+'</div>'
+    +'</div>'
+    +'<div class="card card-amber" style="margin-top:0;">'
+      +'<div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:8px;">🍫 حلويات قليلة السعرات</div>'
+      +'<div>'+sweetHtml+'</div>'
+    +'</div>'
+    +'<button class="btn-teal" style="margin-top:9px;" onclick="shareDay()">📤 شاركي يومك مع الدكتورة</button>'
+  +'</div>';
+}
+
+function exCard(ex,doneArr){
+  var isDone=doneArr.indexOf(ex.id)>-1;
+  return '<div class="ex-card '+(isDone?'done-ex':'')+'" onclick="toggleEx(\''+ex.id+'\')"><div class="ex-icon-box" style="background:'+(isDone?'rgba(34,197,94,0.14)':'rgba(255,255,255,0.05)')+';">'+ex.emoji+'</div><div style="flex:1;"><div style="font-size:13px;font-weight:700;color:'+(isDone?'#dcfce7':'var(--text)')+';">'+ex.name+'</div><div style="font-size:10px;color:var(--muted);margin-top:2px;">'+ex.dur+'</div><div style="font-size:10px;color:var(--muted);">'+ex.desc+'</div></div><div style="font-size:19px;">'+(isDone?'✅':'⭕')+'</div></div>';
+}
+
+function renderExercise(){
+  var t=td();var exDone=t.exDone||[];
+  return '<div class="fade-in">'
+    +'<div class="section-title">💪 تمارين المقاومة</div>'
+    +'<div class="tip-card" style="margin-bottom:11px;"><strong style="color:var(--amber);">📌 3 أيام فقط بالأسبوع</strong> — 3 جولات × 15 عدة لكل تمرين | المدة: 20-30 دقيقة</div>'
+
+    +'<div style="font-size:12px;font-weight:700;color:var(--sub);margin-bottom:9px;">🦵 تمارين الأرجل</div>'
+    +EXERCISES.legs.map(function(ex){return exCard(ex,exDone);}).join('')
+
+    +'<div style="font-size:12px;font-weight:700;color:var(--sub);margin:11px 0 9px;">💪 تمارين الجزء العلوي</div>'
+    +EXERCISES.upper.map(function(ex){return exCard(ex,exDone);}).join('')
+
+    +'<div style="font-size:12px;font-weight:700;color:var(--sub);margin:11px 0 9px;">🌀 تمارين البطن العميقة</div>'
+    +EXERCISES.core.map(function(ex){return exCard(ex,exDone);}).join('')
+
+    +'<div class="card card-teal" style="margin-top:4px;">'
+      +'<div style="font-size:12px;font-weight:700;color:var(--teal3);margin-bottom:9px;">👟 المشي اليومي — 8,000 خطوة</div>'
+      +[['🌅','صباح','2,500 خطوة','أثناء الروتين الصباحي'],['☀','بعد الغداء','1,500 خطوة','10-15 دق مشي بالبيت'],['🌙','بعد العشاء','4,000 خطوة','10-15 دق مشي بالبيت أو الخارج']].map(function(a){return '<div style="display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.04);"><span style="font-size:15px;">'+a[0]+'</span><div><div style="font-size:12px;font-weight:700;color:var(--teal3);">'+a[2]+'</div><div style="font-size:10px;color:var(--muted);">'+a[3]+'</div></div></div>';}).join('')
+    +'</div>'
+
+    +'<button class="btn-teal" style="margin-top:11px;" onclick="shareReport()">📤 شاركي رياضتك مع الدكتورة</button>'
+  +'</div>';
+}
+
+function renderMacros(){
+  var macros=[
+    {name:'بروتين',goal:'90-110غ',color:'#14b8a6',pct:80,detail:'دجاج، بيض، تونة، لبنة، جبنة قريش، فول',tip:'بروتين في كل وجبة — يساعد على الشبع وبناء العضلات.'},
+    {name:'كارب',goal:'150-180غ',color:'#f59e0b',pct:65,detail:'خبز أسمر، رز (نص كوب)، شوفان، بطاطا مسلوقة',tip:'لا تحذفي الكارب كاملاً — جسمك يحتاجه للطاقة والمزاج.'},
+    {name:'دهون',goal:'45-55غ',color:'#8b5cf6',pct:60,detail:'زيت زيتون، لوز، أفوكادو، شوكولا داكنة',tip:'الدهون الصحية تساعد الهرمونات والشبع لساعات أطول.'},
+    {name:'سعرات الهدف',goal:'1,700 سعرة',color:'#22c55e',pct:75,detail:'من أصل ~2,200+ (احتياجك قبل النظام)',tip:'عجز ~500 سعرة يومياً = خسارة 0.5كغ أسبوعياً — مثالي!'}
+  ];
+  var mealDist=[['🌅 فطور','350-400'],['🍬 سناك 1','100-150'],['☀ غداء','450-500'],['🍬 سناك 2','100-150'],['🌙 عشاء','250-300']];
+
+  return '<div class="fade-in">'
+    +'<div class="section-title">📊 الماكروز والسعرات</div>'
+    +'<div class="card" style="background:linear-gradient(135deg,rgba(20,184,166,0.1),rgba(139,92,246,0.1));margin-bottom:11px;">'
+      +'<div style="font-size:12px;font-weight:700;color:var(--teal3);margin-bottom:11px;">⚡ ملخص احتياجاتك اليومية</div>'
+      +'<div class="grid2">'
+        +[['🔥 السعرات الهدف','1,700','#22c55e'],['💪 بروتين','90-110غ','#14b8a6'],['🌾 كارب','150-180غ','#f59e0b'],['🫒 دهون','45-55غ','#a78bfa'],['📉 عجز يومي','~500 سعرة','#5eead4'],['⚖ التوقع','~0.5كغ/أسبوع','#fde68a']].map(function(s){return '<div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:9px;text-align:center;"><div style="font-size:14px;font-weight:800;color:'+s[2]+';">'+s[1]+'</div><div style="font-size:9px;color:var(--muted);margin-top:2px;">'+s[0]+'</div></div>';}).join('')
+      +'</div>'
+    +'</div>'
+    +macros.map(function(m){return '<div class="card" style="margin-bottom:9px;border-color:'+m.color+'28;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;"><div style="font-size:13px;font-weight:700;color:'+m.color+';">'+m.name+'</div><span class="badge" style="background:'+m.color+'18;color:'+m.color+';border:1px solid '+m.color+'30;">'+m.goal+'</span></div><div class="macro-bar-wrap"><div class="macro-bar" style="width:'+m.pct+'%;background:linear-gradient(90deg,'+m.color+'88,'+m.color+');"></div></div><div style="font-size:11px;color:var(--muted);margin-top:5px;margin-bottom:5px;">📍 '+m.detail+'</div><div style="font-size:11px;color:var(--sub);background:rgba(255,255,255,0.03);border-radius:7px;padding:7px;">💡 '+m.tip+'</div></div>';}).join('')
+    +'<div class="card card-teal">'
+      +'<div style="font-size:12px;font-weight:700;color:var(--teal3);margin-bottom:9px;">🍽 توزيع السعرات على الوجبات</div>'
+      +mealDist.map(function(m){return '<div class="prog-row"><span class="prog-label">'+m[0]+'</span><div class="prog-track"><div class="prog-fill" style="width:'+Math.round(parseInt(m[1])/17)+'%;background:var(--teal2);"></div></div><span style="font-size:10px;color:var(--muted);width:70px;text-align:center;">'+m[1]+' سعرة</span></div>';}).join('')
+    +'</div>'
+    +'<div class="tip-card" style="margin-top:2px;"><strong style="color:var(--teal3);">📌 قواعد الدكتورة الأساسية:</strong><br>• بروتين في كل وجبة — ضرورة مش اختياري 🥩<br>• لا تحذفي الخبز أو الرز بالكامل 🍞<br>• حلو صغير يومياً مسموح 🍫<br>• نومي 7-8 ساعات — يخفض هرمون الجوع 🌙<br>• مشي 10-15 دق بعد الغداء أو العشاء 🚶</div>'
+  +'</div>';
+}
+
+function renderMotiv(){
+  var tips=[
+    {emoji:'🚶',title:'المشي بعد الأكل',text:'10 دقائق مشي بعد الغداء تخفض سكر الدم 30% وتحرق سعرات إضافية. ابدئي من اليوم!'},
+    {emoji:'💧',title:'الماء أولاً',text:'كوب ماء قبل كل وجبة بـ20 دقيقة = تأكلين أقل بـ20% وتشعرين بشبع أسرع!'},
+    {emoji:'🥩',title:'البروتين = أقل جوع',text:'البروتين يبقيكِ شبعانة ساعات أطول من أي شيء آخر. لا تفوّتي مصدر بروتين في أي وجبة!'},
+    {emoji:'😴',title:'النوم رياضة',text:'قلة النوم ترفع هرمون الجوع (غريلين) 30%. 8 ساعات نوم = تخسين أسرع بدون جهد!'},
+    {emoji:'💪',title:'العضلات تحرق',text:'تمارين المقاومة 3 أيام تبني عضلات تحرق سعرات حتى وأنتِ مسترخية — الاستثمار الأفضل!'},
+    {emoji:'🍫',title:'الحلو ليس عدوك',text:'الحرمان الكلي يؤدي للانهيار. قطعتا شوكولا داكنة يومياً تمنع الوسواس وتساعد على الاستمرار!'},
+    {emoji:'📸',title:'صوّري وجباتك',text:'إرسال صور الوجبات للدكتورة يزيد الالتزام 40%. هالخطوة الصغيرة تصنع فرقاً كبيراً!'}
+  ];
+  return '<div class="fade-in">'
+    +'<div class="section-title">🌟 حافزتك اليومية</div>'
+    +'<div style="margin-bottom:13px;">'
+    +MOTIVATIONS.map(function(m,i){return '<div class="mot-card" style="margin-bottom:9px;'+(i!==motIdx?'opacity:0.45;':'')+'"><div style="font-size:32px;margin-bottom:7px;">'+m.emoji+'</div><div style="font-size:13px;font-weight:600;color:var(--text);line-height:1.65;">'+m.text+'</div></div>';}).join('')
+    +'</div>'
+    +'<div class="section-title">💡 نصائح علمية</div>'
+    +tips.map(function(tip){return '<div class="card" style="margin-bottom:8px;"><div style="display:flex;align-items:center;gap:9px;"><div style="font-size:26px;">'+tip.emoji+'</div><div><div style="font-size:13px;font-weight:700;color:var(--text);">'+tip.title+'</div><div style="font-size:12px;color:var(--sub);margin-top:2px;line-height:1.55;">'+tip.text+'</div></div></div></div>';}).join('')
+    +'<div class="card card-amber" style="margin-top:4px;">'
+      +'<div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:8px;">⭐ أهداف هالأسبوع</div>'
+      +['اشربي 8 أكواب ماء كل يوم','امشي بعد الغداء أو العشاء 10-15 دقيقة','مارسي تمارين المقاومة 3 مرات','ما تفوّتي وجبة تحتوي بروتين','أرسلي تقريرك للدكتورة كل يوم'].map(function(x){return '<div style="display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:12px;color:var(--sub);">✅ '+x+'</div>';}).join('')
+    +'</div>'
+  +'</div>';
+}
+
+function toggleCh(id){var t=td();upd(id,!t[id]);if(!t[id])showToast('✅ تم! 🌿');}
+function toggleMeal(key){var t=td();var mk='meal_'+key;upd(mk,!t[mk]);if(!t[mk])showToast('🍽 وجبة مسجّلة 💚');}
+function toggleEx(id){var t=td();var arr=t.exDone||[];var next=arr.indexOf(id)>-1?arr.filter(function(x){return x!==id;}):[].concat(arr,[id]);upd('exDone',next);if(arr.indexOf(id)<0)showToast('💪 تمرين مكتمل! 🔥');}
+function setWater(v){upd('water',v);if(v>=WATER_GOAL)showToast('💧 8 أكواب! 🎉');}
+function setFast(h){updM({fastingH:h});}
+function nextMot(){motIdx=(motIdx+1)%MOTIVATIONS.length;render();}
+function selectDay(i){selDay=i;if(tab==='plan')render();}
+function openSteps(){document.getElementById('stepsModal').classList.remove('hidden');}
+function closeSteps(){document.getElementById('stepsModal').classList.add('hidden');}
+function saveSteps(){var v=parseInt(document.getElementById('stepsInput').value);if(v>0&&v<=50000){upd('steps',v);if(v>=STEPS_GOAL)showToast('🎉 8,000 خطوة! يا بطلة! 🌿');else showToast('👟 '+v+' خطوة!');}closeSteps();}
+function openWeight(){document.getElementById('weightModal').classList.remove('hidden');}
+function closeWeight(){document.getElementById('weightModal').classList.add('hidden');}
+function saveWeight(){var w=parseFloat(document.getElementById('weightInput').value);if(w>0&&w<300){var ws=D._weights||[];D._weights=[].concat(ws,[{date:todayKey(),weight:w}]).slice(-30);saveD();showToast('⚖️ وزن مسجّل: '+w+' كغ');}closeWeight();render();}
+
+function buildReport(){
+  var t=td();
+  var steps=t.steps||0,water=t.water||0;
+  var exDone=t.exDone||[];
+  var meals=['breakfast','snack1','lunch','snack2','dinner'];
+  var mNames={breakfast:'الفطور',snack1:'سناك 1',lunch:'الغداء',snack2:'سناك 2',dinner:'العشاء'};
+  var date=new Date().toLocaleDateString('ar-SA',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  var cw=getCurWeight();
+  var mLines=meals.map(function(m){return '  '+(t['meal_'+m]?'✅':'❌')+' '+mNames[m];}).join('\n');
+  var eLines=exDone.length?exDone.map(function(id){
+    var all=EXERCISES.legs.concat(EXERCISES.upper,EXERCISES.core);
+    var ex=null;for(var i=0;i<all.length;i++)if(all[i].id===id){ex=all[i];break;}
+    return '  ✅ '+(ex?ex.name:id);
+  }).join('\n'):'  ❌ لم تُسجَّل';
+  var chDone=CHALLENGES.filter(function(c){return t[c.id];}).length;
+  var chLines=CHALLENGES.map(function(c){return '  '+(t[c.id]?'✅':'❌')+' '+c.label;}).join('\n');
+  return '🌿 تقرير روان اليومي\n📅 '+date+'\n'+'─'.repeat(26)+'\n\n'
+    +'⚖️ الوزن: '+cw+' كغ\n'
+    +'💧 الماء: '+water+'/8 أكواب\n'
+    +'👟 الخطوات: '+steps+'/8,000\n\n'
+    +'🍽 الوجبات:\n'+mLines+'\n\n'
+    +'💪 الرياضة:\n'+eLines+'\n\n'
+    +'✅ التحديات ('+chDone+'/7):\n'+chLines+'\n\n'
+    +'─'.repeat(26)+'\n👩‍⚕️ د. ميرنا | +963 991 863 344';
+}
+function shareReport(){window.open('https://wa.me/'+DR_PHONE+'?text='+encodeURIComponent(buildReport()),'_blank');}
+function shareDay(){
+  var dp=PLAN[selDay]||PLAN[0];var t=td();
+  var meals=['breakfast','snack1','lunch','snack2','dinner'];
+  var mNames={breakfast:'الفطور',snack1:'سناك 1',lunch:'الغداء',snack2:'سناك 2',dinner:'العشاء'};
+  var lines=meals.map(function(m){return (t['meal_'+m]?'✅':'❌')+' '+mNames[m];}).join('\n');
+  var txt='🌿 وجبات روان — '+dp.label+'\n'+'─'.repeat(22)+'\n'+lines+'\n'+'─'.repeat(22)+'\n👩‍⚕️ د. ميرنا | +963 991 863 344';
+  window.open('https://wa.me/'+DR_PHONE+'?text='+encodeURIComponent(txt),'_blank');
+}
+function showToast(msg){var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(function(){el.classList.remove('show');},2500);}
+
+setInterval(function(){if(tab==='home')render();},60000);
+render();
+</script>
+</body>
+</html>
